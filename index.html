@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow | Personal Finance Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="ph ph-wallet-b"></i>
+                <span>FinanceFlow</span>
+            </div>
+            <button id="add-btn" class="btn-primary">
+                <i class="ph ph-plus"></i> New Transaction
+            </button>
+        </header>
+
+        <main class="dashboard">
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card balance">
+                    <div class="stat-icon"><i class="ph ph-scales"></i></div>
+                    <div class="stat-content">
+                        <h3>Total Balance</h3>
+                        <p id="balance-display">$0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card income">
+                    <div class="stat-icon"><i class="ph ph-trend-up"></i></div>
+                    <div class="stat-content">
+                        <h3>Income</h3>
+                        <p id="income-display">$0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card expense">
+                    <div class="stat-icon"><i class="ph ph-trend-down"></i></div>
+                    <div class="stat-content">
+                        <h3>Expenses</h3>
+                        <p id="expense-display">$0.00</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions List -->
+            <section class="recent-transactions">
+                <div class="section-header">
+                    <h2>Recent Activity</h2>
+                    <button id="clear-all-btn" class="btn-text">Clear All</button>
+                </div>
+                <ul id="transaction-list" class="transaction-list">
+                    <!-- Transactions will be injected here -->
+                    <li class="empty-state">
+                        <i class="ph ph-receipt"></i>
+                        <p>No transactions yet.</p>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div id="modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add Transaction</h2>
+                <button id="close-modal-btn" class="btn-icon"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="text">Description</label>
+                    <input type="text" id="text" placeholder="e.g. Salary, Groceries" required>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <small>Negative = Expense, Positive = Income</small>
+                </div>
+                <button type="submit" class="btn-primary full-width">Add Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
